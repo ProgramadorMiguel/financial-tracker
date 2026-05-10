@@ -1,0 +1,128 @@
+<div class="detail-wrap">
+  <div class="top-bar">
+    <button mat-icon-button (click)="goBack()" aria-label="Volver">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>{{ normalizedSymbol() }}</h1>
+    <span class="spacer"></span>
+    <button
+      mat-icon-button
+      (click)="reload()"
+      [disabled]="loading()"
+      matTooltip="Actualizar"
+      aria-label="Actualizar"
+    >
+      <mat-icon>refresh</mat-icon>
+    </button>
+    <button
+      mat-icon-button
+      (click)="toggleFavorite()"
+      [matTooltip]="isFavorite() ? 'Quitar de favoritos' : 'Añadir a favoritos'"
+      [attr.aria-label]="isFavorite() ? 'Quitar de favoritos' : 'Añadir a favoritos'"
+    >
+      <mat-icon [class.is-fav]="isFavorite()">
+        {{ isFavorite() ? 'star' : 'star_border' }}
+      </mat-icon>
+    </button>
+  </div>
+
+  @if (loading()) {
+    <div class="loading">
+      <mat-spinner diameter="48"></mat-spinner>
+      <p>Cargando cotización...</p>
+    </div>
+  }
+
+  @if (error(); as err) {
+    <div class="error-banner">
+      <mat-icon>error_outline</mat-icon>
+      <span>{{ err }}</span>
+      <button mat-button color="warn" (click)="reload()">Reintentar</button>
+    </div>
+  }
+
+  @if (asset() && api.usingFallback()) {
+    <div class="fallback-banner">
+      <mat-icon>cloud_off</mat-icon>
+      <span>
+        Mostrando datos de demostración — la API ha limitado las consultas
+        temporalmente. Los valores son una instantánea reciente.
+      </span>
+    </div>
+  }
+
+  @if (asset(); as a) {
+    <mat-card class="quote-card">
+      <mat-card-header>
+        <mat-card-title>
+          {{ a.symbol }}
+          @if (isCrypto()) {
+            <span class="chip-type">CRIPTO</span>
+          } @else {
+            <span class="chip-type alt">ACCIÓN</span>
+          }
+        </mat-card-title>
+        @if (a.name) {
+          <mat-card-subtitle>{{ a.name }}</mat-card-subtitle>
+        }
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="price-block">
+          <div class="price">
+            {{ a.price | number: '1.2-4' }}
+            <small>{{ a.currency || 'USD' }}</small>
+          </div>
+          <div class="change" [class]="changeClass()">
+            <mat-icon>
+              {{ a.change > 0 ? 'arrow_upward' : a.change < 0 ? 'arrow_downward' : 'horizontal_rule' }}
+            </mat-icon>
+            <span>{{ a.change | number: '1.2-4' }}</span>
+            <span class="pct">({{ a.changePercent | number: '1.2-2' }}%)</span>
+          </div>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <dl class="stats">
+          @if (a.open != null) {
+            <div><dt>Apertura</dt><dd>{{ a.open | number: '1.2-4' }}</dd></div>
+          }
+          @if (a.previousClose != null) {
+            <div><dt>Cierre anterior</dt><dd>{{ a.previousClose | number: '1.2-4' }}</dd></div>
+          }
+          @if (a.high != null) {
+            <div><dt>Máximo</dt><dd>{{ a.high | number: '1.2-4' }}</dd></div>
+          }
+          @if (a.low != null) {
+            <div><dt>Mínimo</dt><dd>{{ a.low | number: '1.2-4' }}</dd></div>
+          }
+          @if (a.volume != null) {
+            <div><dt>Volumen</dt><dd>{{ a.volume | number: '1.0-0' }}</dd></div>
+          }
+          @if (a.latestTradingDay) {
+            <div><dt>Actualizado</dt><dd>{{ a.latestTradingDay }}</dd></div>
+          }
+        </dl>
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <a mat-button routerLink="/">
+          <mat-icon>search</mat-icon>
+          Nueva búsqueda
+        </a>
+        <a mat-button routerLink="/favorites">
+          <mat-icon>star</mat-icon>
+          Ver favoritos
+        </a>
+      </mat-card-actions>
+    </mat-card>
+
+    <p class="disclaimer">
+      <mat-icon>info</mat-icon>
+      Datos proporcionados por
+      <a href="https://site.financialmodelingprep.com" target="_blank" rel="noopener">Financial Modeling Prep</a>.
+      Plan gratuito: máx. 250 consultas/día. Solo fines educativos.
+    </p>
+  }
+</div>

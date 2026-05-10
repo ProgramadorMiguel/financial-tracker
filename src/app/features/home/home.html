@@ -1,0 +1,106 @@
+<section class="hero">
+  <h1>Consulta cotizaciones en tiempo real</h1>
+  <p class="subtitle">Busca acciones, ETFs y criptomonedas por ticker.</p>
+
+  <div class="search-row">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Ticker (ej: AAPL, BTC)</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+      <input
+        matInput
+        type="text"
+        autocomplete="off"
+        [formControl]="searchCtrl"
+        (keyup.enter)="go()"
+        placeholder="AAPL, TSLA, BTC..."
+      />
+      @if (searchCtrl.value) {
+        <button
+          matSuffix
+          mat-icon-button
+          aria-label="Limpiar"
+          (click)="searchCtrl.setValue('')"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" class="go-btn" (click)="go()">
+      <mat-icon>arrow_forward</mat-icon>
+      Ver detalle
+    </button>
+  </div>
+</section>
+
+<section class="section">
+  <h2><mat-icon>bolt</mat-icon> Acciones populares</h2>
+  <mat-chip-set>
+    @for (p of popular; track p.symbol) {
+      <mat-chip-option
+        (click)="go(p.symbol)"
+        [matTooltip]="p.name"
+      >
+        {{ p.symbol }}
+      </mat-chip-option>
+    }
+  </mat-chip-set>
+</section>
+
+<section class="section">
+  <h2><mat-icon>currency_bitcoin</mat-icon> Criptomonedas populares</h2>
+  <mat-chip-set>
+    @for (p of popularCrypto; track p.symbol) {
+      <mat-chip-option
+        (click)="go(p.symbol)"
+        [matTooltip]="p.name"
+      >
+        {{ p.symbol }}
+      </mat-chip-option>
+    }
+  </mat-chip-set>
+</section>
+
+@if (history.last()) {
+  <section class="section">
+    <h2><mat-icon>history</mat-icon> Última búsqueda</h2>
+    <mat-card class="last-search" (click)="go(history.last())">
+      <mat-card-content>
+        <div class="last-row">
+          <span class="sym">{{ history.last() }}</span>
+          <span class="hint">Toca para volver al detalle</span>
+          <mat-icon>chevron_right</mat-icon>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </section>
+}
+
+@if (history.history().length > 0) {
+  <section class="section">
+    <h2><mat-icon>history_toggle_off</mat-icon> Historial reciente</h2>
+    <mat-chip-set>
+      @for (s of history.history(); track s) {
+        <mat-chip-option (click)="go(s)">{{ s }}</mat-chip-option>
+      }
+    </mat-chip-set>
+  </section>
+}
+
+@if (favorites.favorites().length > 0) {
+  <section class="section">
+    <h2>
+      <mat-icon>star</mat-icon>
+      Tus favoritos
+      <a mat-button routerLink="/favorites">Ver todos</a>
+    </h2>
+    <mat-chip-set>
+      @for (s of favorites.favorites().slice(0, 6); track s) {
+        <mat-chip-option (click)="go(s)">
+          <mat-icon matChipAvatar>star</mat-icon>
+          {{ s }}
+        </mat-chip-option>
+      }
+    </mat-chip-set>
+  </section>
+}

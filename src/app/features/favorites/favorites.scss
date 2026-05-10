@@ -1,0 +1,118 @@
+.fallback-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  background: #fff4e5;
+  color: #8a5600;
+  border: 1px solid #f3d5a4;
+  border-radius: 8px;
+  font-size: 0.9rem;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+body.dark-theme .fallback-banner {
+  background: #3a2e1a;
+  color: #ffd79c;
+  border-color: #5a4a2a;
+}
+
+.fav-header {
+  display: flex;
+  align-items: center;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+
+  h1 {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 1.5rem;
+  }
+  .spacer { flex: 1 1 auto; }
+}
+
+.loading-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #777;
+  font-size: 0.9rem;
+}
+
+.fav-card {
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+  }
+
+  mat-card-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .mini-chip {
+    font-size: 0.6rem;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: #1976d2;
+    color: white;
+    letter-spacing: 0.5px;
+  }
+
+  .price-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    .price {
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1;
+
+      small {
+        font-size: 0.75rem;
+        color: #888;
+        margin-left: 4px;
+      }
+    }
+
+    .change {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.95rem;
+
+      mat-icon { font-size: 18px; width: 18px; height: 18px; }
+    }
+  }
+
+  .err {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #c62828;
+    font-size: 0.85rem;
+    margin: 0;
+
+    mat-icon { font-size: 18px; width: 18px; height: 18px; }
+  }
+}
+
+.cta { margin-top: 16px; }

@@ -1,0 +1,106 @@
+<div class="fav-header">
+  <h1><mat-icon>star</mat-icon> Mis favoritos</h1>
+  <span class="spacer"></span>
+  @if (favorites.count() > 0) {
+    <button mat-button (click)="refreshFromButton()" [disabled]="loading()">
+      <mat-icon>refresh</mat-icon>
+      Actualizar
+    </button>
+    <button mat-button color="warn" (click)="clearAll()">
+      <mat-icon>delete_sweep</mat-icon>
+      Vaciar
+    </button>
+  }
+</div>
+
+@if (api.usingFallback() && cards().length > 0) {
+  <div class="fallback-banner">
+    <mat-icon>cloud_off</mat-icon>
+    <span>
+      Algunos valores provienen de datos de demostración — la API ha limitado las consultas.
+    </span>
+  </div>
+}
+
+@if (favorites.count() === 0) {
+  <div class="empty-state">
+    <mat-icon>star_border</mat-icon>
+    <h3>Aún no tienes favoritos</h3>
+    <p>Busca un activo y pulsa la estrella para guardarlo aquí.</p>
+    <a mat-flat-button color="primary" routerLink="/" class="cta">
+      <mat-icon>search</mat-icon>
+      Ir a buscar
+    </a>
+  </div>
+} @else {
+  @if (loading()) {
+    <div class="loading-bar">
+      <mat-spinner diameter="24"></mat-spinner>
+      <span>Cargando cotizaciones...</span>
+    </div>
+  }
+
+  <div class="card-grid">
+    @for (c of cards(); track c.symbol) {
+      <mat-card class="fav-card" (click)="open(c.symbol)">
+        <mat-card-header>
+          <mat-card-title>
+            {{ c.symbol }}
+            @if (isCrypto(c.symbol)) {
+              <span class="mini-chip">CRIPTO</span>
+            }
+          </mat-card-title>
+          @if (c.asset?.name) {
+            <mat-card-subtitle>{{ c.asset?.name }}</mat-card-subtitle>
+          }
+        </mat-card-header>
+
+        <mat-card-content>
+          @if (c.error) {
+            <p class="err">
+              <mat-icon>error_outline</mat-icon>
+              {{ c.error }}
+            </p>
+          } @else if (c.asset; as a) {
+            <div class="price-row">
+              <span class="price">
+                {{ a.price | number: '1.2-4' }}
+                <small>{{ a.currency || 'USD' }}</small>
+              </span>
+              @if (!isCrypto(c.symbol)) {
+                <span class="change" [class]="changeClass(a)">
+                  <mat-icon>
+                    {{ a.change > 0 ? 'arrow_upward' : a.change < 0 ? 'arrow_downward' : 'horizontal_rule' }}
+                  </mat-icon>
+                  {{ a.change | number: '1.2-2' }}
+                  ({{ a.changePercent | number: '1.2-2' }}%)
+                </span>
+              }
+            </div>
+          } @else {
+            <mat-spinner diameter="24"></mat-spinner>
+          }
+        </mat-card-content>
+
+        <mat-card-actions align="end">
+          <button
+            mat-icon-button
+            (click)="remove(c.symbol, $event)"
+            matTooltip="Quitar de favoritos"
+            aria-label="Quitar"
+          >
+            <mat-icon>delete_outline</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            (click)="open(c.symbol); $event.stopPropagation()"
+            matTooltip="Ver detalle"
+            aria-label="Ver detalle"
+          >
+            <mat-icon>open_in_new</mat-icon>
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    }
+  </div>
+}

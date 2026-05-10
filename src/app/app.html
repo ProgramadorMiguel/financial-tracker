@@ -1,0 +1,49 @@
+<mat-toolbar color="primary" class="app-toolbar">
+  <a routerLink="/" class="brand">
+    <mat-icon>trending_up</mat-icon>
+    <span class="brand-text">Financial Tracker</span>
+  </a>
+
+  <nav class="nav-links">
+    <a
+      mat-button
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      <mat-icon>home</mat-icon>
+      <span class="label">Home</span>
+    </a>
+    <a
+      mat-button
+      routerLink="/favorites"
+      routerLinkActive="active"
+    >
+      <mat-icon
+        [matBadge]="favorites.count() || null"
+        matBadgeColor="accent"
+        matBadgeSize="small"
+      >star</mat-icon>
+      <span class="label">Favoritos</span>
+    </a>
+  </nav>
+
+  <span class="spacer"></span>
+
+  <button
+    mat-icon-button
+    (click)="theme.toggle()"
+    [attr.aria-label]="theme.theme() === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
+    matTooltip="Cambiar tema"
+  >
+    <mat-icon>{{ theme.theme() === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+</mat-toolbar>
+
+<main class="app-content">
+  <router-outlet />
+</main>
+
+<footer class="app-footer">
+  <span>© {{ year }} Financial Tracker — UC3M · Aplicaciones Móviles</span>
+</footer>

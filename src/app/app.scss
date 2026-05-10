@@ -1,0 +1,70 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  gap: 8px;
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+
+    mat-icon { font-size: 24px; width: 24px; height: 24px; }
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    margin-left: 16px;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.85;
+
+      &.active {
+        opacity: 1;
+        background: rgba(255, 255, 255, 0.12);
+      }
+      .label { font-weight: 500; }
+    }
+  }
+
+  .spacer { flex: 1 1 auto; }
+}
+
+.app-content {
+  flex: 1 1 auto;
+  padding: 24px 16px;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.app-footer {
+  padding: 16px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--mat-sys-on-surface-variant, #666);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 600px) {
+  .app-toolbar {
+    .brand-text { display: none; }
+    .nav-links .label { display: none; }
+  }
+  .app-content { padding: 16px 12px; }
+}
